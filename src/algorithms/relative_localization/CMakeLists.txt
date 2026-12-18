@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.14)
+project(relative_localization)
+set(CMAKE_CXX_STANDARD 17)
+add_compile_options(-Wall -Wextra)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(robot_interfaces REQUIRED)
+find_package(data_logger REQUIRED)
+find_package(Eigen3 REQUIRED)
+find_package(SQLite3 REQUIRED)
+add_library(localization_core STATIC
+  src/online_se/localization_runtime.cpp
+  src/online_se/estimator_2d.cpp
+  src/online_se/pair_fit_2d.cpp)
+target_link_libraries(localization_core PUBLIC Eigen3::Eigen)
+add_executable(initial_relative_pose_solver_node src/initial_relative_pose_solver_node.cpp)
+ament_target_dependencies(initial_relative_pose_solver_node rclcpp robot_interfaces data_logger)
+target_link_libraries(initial_relative_pose_solver_node localization_core SQLite::SQLite3)
+install(TARGETS initial_relative_pose_solver_node DESTINATION lib/${PROJECT_NAME})
+ament_package()

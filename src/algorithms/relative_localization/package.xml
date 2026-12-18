@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>relative_localization</name>
+  <version>0.1.0</version>
+  <description>SQLite-driven 2D UWB and MicoVIO localization</description>
+  <maintainer email="epsilon5400@gmail.com">yang</maintainer>
+  <license>TODO: License declaration</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>robot_interfaces</depend>
+  <depend>data_logger</depend>
+  <depend>eigen</depend>
+  <depend>libsqlite3-dev</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

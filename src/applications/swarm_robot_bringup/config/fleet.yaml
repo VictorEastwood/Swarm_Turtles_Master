@@ -1,0 +1,23 @@
+/**:
+  ros__parameters:
+    # Equal indices pair a source DDS domain with its local UWB ID.
+    source_domains: [41, 42, 43, 44, 45]
+    robot_ids: [1, 2, 3, 4, 5]
+    reference_robot_id: 1
+
+continuous_logger:
+  ros__parameters:
+    commit_period_ms: 40
+
+initial_relative_pose_solver:
+  ros__parameters:
+    algorithm: huber_tree_v2
+    first_solve_delay_ms: 5000
+    solve_period_ms: 2000
+    sample_count_per_pair: 300
+    min_samples_per_pair: 20
+    alignment_wait_ms: 250
+    odom_max_gap_ms: 200
+    odom_timeout_ms: 1000
+    history_ms: 120000
+    clock_reset_threshold_ms: 10000
